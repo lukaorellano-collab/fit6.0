@@ -1,0 +1,126 @@
+import type { AlimentoFrecuente } from '@/types'
+
+const SARA = 'SARA 2 - Ministerio de Salud de la Nación (2022)'
+const USDA = 'USDA FoodData Central - corte o preparación equivalente'
+
+function alimento(id: string, nombre: string, categoria: string, calorias100g: number, proteina100g: number, carbohidratos100g: number, grasa100g: number, estado: AlimentoFrecuente['estado'] = 'listo', unidadBase: 'g'|'ml' = 'g', porcion = 100, nombrePorcion?: string, fuente = SARA): AlimentoFrecuente {
+  const factor = porcion / 100
+  return { id:`builtin-food-ar-${id}`, nombre, categoria, calorias100g, proteina100g, carbohidratos100g, grasa100g, calorias:calorias100g*factor, proteinaG:proteina100g*factor, carbohidratosG:carbohidratos100g*factor, grasaG:grasa100g*factor, porcionG:porcion, cantidad:`${porcion} ${unidadBase}`, unidadBase, estado, fuente, incorporado:true, porciones:[{id:'habitual',nombre:nombrePorcion ?? `100 ${unidadBase}`,gramos:porcion,unidad:unidadBase},{id:'base-100',nombre:`100 ${unidadBase}`,gramos:100,unidad:unidadBase}] }
+}
+
+export const ALIMENTOS_ARGENTINA: AlimentoFrecuente[] = [
+  // Verduras y hortalizas: composición por 100 g de parte comestible.
+  alimento('acelga-cruda','Acelga, cruda','Verduras',18,1.8,3.7,0.2,'crudo'),
+  alimento('acelga-hervida','Acelga, hervida','Verduras',16,1.9,4.1,0.1,'cocido'),
+  alimento('morron-rojo-crudo','Morrón rojo, crudo','Verduras',22,1,6,0.3,'crudo'),
+  alimento('morron-verde-crudo','Morrón verde, crudo','Verduras',17,0.9,4.6,0.2,'crudo'),
+  alimento('ajo-crudo','Ajo, crudo','Verduras',91,4.4,20,0.2,'crudo', 'g', 5, '1 diente'),
+  alimento('berenjena-cruda','Berenjena, cruda','Verduras',21,1,5.7,0.2,'crudo'),
+  alimento('berenjena-cocida','Berenjena, cocida','Verduras',35,0.8,8.7,0.2,'cocido'),
+  alimento('calabaza-cocida','Calabaza, hervida','Verduras',26,1,6.5,0.1,'cocido'),
+  alimento('cebolla-cruda','Cebolla, cruda','Verduras',40,1.1,9.3,0.1,'crudo'),
+  alimento('cebolla-rehogada','Cebolla, rehogada sin aceite','Verduras',44,1.4,10.2,0.2,'cocido'),
+  alimento('chaucha-hervida','Chaucha, hervida','Verduras',35,1.9,7.9,0.3,'cocido'),
+  alimento('choclo-hervido','Choclo, hervido','Verduras',96,3.4,21,1.5,'cocido', 'g', 90, '1 choclo chico'),
+  alimento('coliflor-hervida','Coliflor, hervida','Verduras',23,1.8,4.1,0.5,'cocido'),
+  alimento('espinaca-hervida','Espinaca, hervida','Verduras',23,3,3.8,0.3,'cocido'),
+  alimento('lechuga','Lechuga','Verduras',15,1.4,2.9,0.2,'crudo'),
+  alimento('pepino','Pepino','Verduras',15,0.7,3.6,0.1,'crudo'),
+  alimento('remolacha-cruda','Remolacha, cruda','Verduras',43,1.6,9.6,0.2,'crudo'),
+  alimento('remolacha-hervida','Remolacha, hervida','Verduras',44,1.7,10,0.2,'cocido'),
+  alimento('repollo-crudo','Repollo, crudo','Verduras',25,1.3,5.8,0.1,'crudo'),
+  alimento('repollo-hervido','Repollo, hervido','Verduras',23,1.3,5.5,0.1,'cocido'),
+  alimento('zapallito-hervido','Zapallito, hervido','Verduras',20,1.1,4.3,0.2,'cocido'),
+  alimento('zapallo-anco-horno','Zapallo anco, al horno','Verduras',45,1,10.5,0.2,'cocido'),
+  alimento('mandioca-hervida','Mandioca, hervida','Verduras',125,1,30.1,0.3,'cocido'),
+
+  // Frutas habituales en Argentina.
+  alimento('durazno','Durazno','Frutas',39,0.9,9.5,0.3,'crudo', 'g', 150, '1 unidad mediana'),
+  alimento('mandarina','Mandarina','Frutas',53,0.8,13.3,0.3,'crudo', 'g', 90, '1 unidad'),
+  alimento('pomelo','Pomelo','Frutas',42,0.8,10.7,0.1,'crudo', 'g', 230, '1 unidad mediana'),
+  alimento('uva','Uva','Frutas',69,0.7,18.1,0.2,'crudo'),
+  alimento('sandia','Sandía','Frutas',30,0.6,7.6,0.2,'crudo', 'g', 250, '1 rodaja'),
+  alimento('melon','Melón','Frutas',34,0.8,8.2,0.2,'crudo', 'g', 200, '1 rodaja'),
+  alimento('anana','Ananá','Frutas',50,0.5,13.1,0.1,'crudo', 'g', 150, '2 rodajas'),
+  alimento('mango','Mango','Frutas',60,0.8,15,0.4,'crudo', 'g', 200, '1 unidad chica'),
+  alimento('ciruela','Ciruela','Frutas',46,0.7,11.4,0.3,'crudo', 'g', 70, '1 unidad'),
+  alimento('pasas-uva','Pasas de uva','Frutas',299,3.1,79.2,0.5,'seco', 'g', 30, '1 puñado'),
+
+  // Cereales y legumbres: se distingue explícitamente seco/crudo de cocido.
+  alimento('arroz-blanco-crudo','Arroz blanco, crudo/seco','Cereales',339,6.9,79.2,0.2,'seco'),
+  alimento('arroz-integral-crudo','Arroz integral, crudo/seco','Cereales',350,7.5,76.3,3.2,'seco'),
+  alimento('arroz-integral-hervido','Arroz integral, hervido','Cereales',116,2.7,25.6,1,'cocido'),
+  alimento('arroz-yamani-crudo','Arroz yamaní, crudo/seco','Cereales',345,7.5,76.2,2.7,'seco'),
+  alimento('arroz-yamani-hervido','Arroz yamaní, hervido','Cereales',123,2.8,25.8,1,'cocido'),
+  alimento('quinoa-cruda','Quinoa, cruda/seca','Cereales',368,14.1,64.2,6.1,'seco'),
+  alimento('harina-maiz','Harina de maíz','Cereales',365,9.4,76.9,3.9,'seco'),
+  alimento('harina-trigo-000','Harina de trigo 000','Cereales',364,10.3,76.3,1,'seco'),
+  alimento('harina-integral','Harina de trigo integral','Cereales',340,13.2,72,2.5,'seco'),
+  alimento('polenta-seca','Polenta/harina de maíz, seca','Cereales',362,8.1,79.5,3.6,'seco'),
+  alimento('polenta-cocida','Polenta, cocida con agua','Cereales',70,1.5,15.4,0.5,'cocido'),
+  alimento('pasta-seca','Fideos secos, sin cocinar','Cereales',371,13,74.7,1.5,'seco'),
+  alimento('lenteja-seca','Lenteja, seca','Legumbres',353,25.8,60.1,1.1,'seco'),
+  alimento('garbanzo-seco','Garbanzo, seco','Legumbres',378,20.5,63,6,'seco'),
+  alimento('poroto-seco','Poroto, seco','Legumbres',333,23.6,60,0.8,'seco'),
+  alimento('arveja-seca','Arveja partida, seca','Legumbres',352,23.8,63.7,1.2,'seco'),
+  alimento('arveja-hervida','Arveja, hervida','Legumbres',84,5.4,15.6,0.4,'cocido'),
+  alimento('pan-frances','Pan francés','Cereales',270,8.9,57.5,1.3,'listo', 'g', 50, '1 unidad chica'),
+  alimento('galletita-agua','Galletitas de agua','Cereales',430,9.2,71,12.2,'listo', 'g', 30, '6 unidades'),
+  alimento('copos-maiz','Copos de maíz sin azúcar','Cereales',357,7.5,84,0.4,'seco', 'g', 30, '1 taza'),
+
+  // Carne vacuna: SARA 2 agrupa los cortes argentinos por contenido graso.
+  alimento('asado-crudo','Asado vacuno, crudo (promedio corte graso)','Carnes vacunas',210,20,0,14.4,'crudo'),
+  alimento('asado-parrilla','Asado vacuno, parrilla (promedio corte graso)','Carnes vacunas',240,26.1,0,15.1,'cocido'),
+  alimento('vacio-crudo','Vacío, crudo (promedio corte graso)','Carnes vacunas',210,20,0,14.4,'crudo'),
+  alimento('vacio-parrilla','Vacío, parrilla (promedio corte graso)','Carnes vacunas',240,26.1,0,15.1,'cocido'),
+  alimento('picada-comun-cruda','Carne picada común, cruda','Carnes vacunas',210,20,0,14.4,'crudo'),
+  alimento('nalga-cruda','Nalga, cruda (promedio corte magro)','Carnes vacunas',138,22.2,0,5.5,'crudo'),
+  alimento('nalga-plancha','Nalga, plancha (promedio corte magro)','Carnes vacunas',198,29.5,0,8.9,'cocido'),
+  alimento('peceto-crudo','Peceto, crudo (promedio corte magro)','Carnes vacunas',138,22.2,0,5.5,'crudo'),
+  alimento('peceto-horno','Peceto, al horno (promedio corte magro)','Carnes vacunas',198,29.5,0,8.9,'cocido'),
+  alimento('vacuno-semigraso-crudo','Vacuno, corte semigraso promedio, crudo','Carnes vacunas',176,21.3,0,10.1,'crudo'),
+  alimento('vacuno-semigraso-parrilla','Vacuno, corte semigraso promedio, parrilla','Carnes vacunas',225,28.2,0,12.5,'cocido'),
+  alimento('lomo-crudo','Lomo vacuno, crudo (promedio semigraso)','Carnes vacunas',176,21.3,0,10.1,'crudo'),
+  alimento('lomo-plancha','Lomo vacuno, plancha (promedio semigraso)','Carnes vacunas',225,28.2,0,12.5,'cocido'),
+  alimento('roast-beef-crudo','Roast beef, crudo (promedio semigraso)','Carnes vacunas',176,21.3,0,10.1,'crudo'),
+  alimento('roast-beef-parrilla','Roast beef, parrilla (promedio semigraso)','Carnes vacunas',225,28.2,0,12.5,'cocido'),
+  alimento('osobuco-crudo','Osobuco, crudo','Carnes vacunas',210,20,0,14.4,'crudo'),
+  alimento('osobuco-hervido','Osobuco, hervido','Carnes vacunas',349,33.4,0,24,'cocido'),
+  alimento('higado-vacuno-crudo','Hígado vacuno, crudo','Carnes vacunas',130,20.4,3.9,3.6,'crudo'),
+  alimento('higado-vacuno-plancha','Hígado vacuno, plancha','Carnes vacunas',169,26.5,5.2,4.7,'cocido'),
+  alimento('mondongo-crudo','Mondongo, crudo','Carnes vacunas',81,12.1,0,3.7,'crudo'),
+  alimento('mondongo-hervido','Mondongo, hervido','Carnes vacunas',91,11.7,2,4.1,'cocido'),
+  alimento('molleja-cruda','Molleja, cruda','Carnes vacunas',232,12.2,0,20.4,'crudo'),
+  alimento('molleja-parrilla','Molleja, a la parrilla','Carnes vacunas',312,21.9,0,25,'cocido'),
+
+  // Cerdo, pollo y productos cárnicos frecuentes.
+  alimento('cerdo-promedio-crudo','Cerdo, promedio, crudo','Cerdo',206,18.2,0,14.8,'crudo'),
+  alimento('cerdo-promedio-parrilla','Cerdo, promedio, horno/parrilla','Cerdo',193,27.5,0,9.2,'cocido'),
+  alimento('bondiola-cerdo-cruda','Bondiola de cerdo, cruda','Cerdo',250,17.7,0,20,'crudo', 'g', 100, undefined, USDA),
+  alimento('bondiola-cerdo-cocida','Bondiola de cerdo, cocida','Cerdo',297,25.7,0,21.1,'cocido', 'g', 100, undefined, USDA),
+  alimento('pechuga-pollo-cruda','Pechuga de pollo sin piel, cruda','Pollo',114,22.5,0,2.6,'crudo'),
+  alimento('pechuga-pollo-parrilla','Pechuga de pollo sin piel, parrilla','Pollo',151,30.5,0,3.2,'cocido'),
+  alimento('pollo-piel-crudo','Pollo con piel, crudo','Pollo',208,17.1,0.1,15.5,'crudo'),
+  alimento('pollo-piel-parrilla','Pollo con piel, horno/parrilla','Pollo',216,24,0,13.4,'cocido'),
+  alimento('pata-muslo-crudo','Pata muslo de pollo sin piel, cruda','Pollo',125,19.7,0,5,'crudo', 'g', 100, undefined, USDA),
+  alimento('pata-muslo-cocido','Pata muslo de pollo sin piel, cocida','Pollo',179,24.8,0,8.2,'cocido', 'g', 100, undefined, USDA),
+  alimento('chorizo-crudo','Chorizo, crudo','Fiambres y embutidos',296,13.6,3.8,25.1,'crudo'),
+  alimento('chorizo-parrilla','Chorizo, a la parrilla','Fiambres y embutidos',405,18.7,5.2,34.4,'cocido'),
+  alimento('morcilla','Morcilla','Fiambres y embutidos',374,14.6,1.3,34.5,'listo'),
+  alimento('jamon-cocido','Jamón cocido','Fiambres y embutidos',107,18.4,1,3.3,'listo', 'g', 30, '2 fetas'),
+  alimento('jamon-crudo','Jamón crudo','Fiambres y embutidos',319,28.8,0.2,22.6,'seco', 'g', 30, '3 fetas'),
+  alimento('salame','Salame','Fiambres y embutidos',372,21.1,0.7,31.7,'seco', 'g', 30, '6 rodajas'),
+
+  // Líquidos: la base y las porciones se expresan en mililitros.
+  alimento('leche-entera','Leche entera fluida','Lácteos',58,3.2,4.8,3.2,'listo','ml',200,'1 vaso'),
+  alimento('leche-descremada','Leche descremada fluida','Lácteos',35,3.4,5,0.1,'listo','ml',200,'1 vaso'),
+  alimento('leche-parcial','Leche parcialmente descremada','Lácteos',46,3.2,4.8,1.6,'listo','ml',200,'1 vaso'),
+  alimento('leche-sin-lactosa','Leche entera deslactosada','Lácteos',58,3.2,4.8,3.2,'listo','ml',200,'1 vaso'),
+  alimento('bebida-almendras','Bebida de almendras','Bebidas vegetales',36,0.4,6.6,1.1,'listo','ml',200,'1 vaso'),
+  alimento('bebida-soja','Bebida de soja sin azúcar','Bebidas vegetales',33,3.3,1.7,1.8,'listo','ml',200,'1 vaso'),
+  alimento('jugo-naranja','Jugo de naranja exprimido','Jugos',45,0.7,10.4,0.2,'listo','ml',200,'1 vaso'),
+  alimento('jugo-limon','Jugo de limón exprimido','Jugos',30,0.4,6.9,0.2,'listo','ml',30,'1 limón'),
+  alimento('gaseosa-comun','Gaseosa cola con azúcar','Bebidas',42,0,10.6,0,'listo','ml',250,'1 vaso'),
+  alimento('gaseosa-zero','Gaseosa sin azúcar','Bebidas',0,0,0,0,'listo','ml',250,'1 vaso'),
+  alimento('cerveza','Cerveza rubia','Bebidas alcohólicas',43,0.5,3.6,0,'listo','ml',473,'1 lata')
+]

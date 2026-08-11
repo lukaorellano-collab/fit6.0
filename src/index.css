@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --accent-400: 110 231 183; --accent-500: 52 211 153; --accent-600: 16 185 129; --accent-700: 5 150 105; }
+:root[data-accent='azul'] { --accent-400: 96 165 250; --accent-500: 59 130 246; --accent-600: 37 99 235; --accent-700: 29 78 216; }
+:root[data-accent='violeta'] { --accent-400: 196 181 253; --accent-500: 139 92 246; --accent-600: 124 58 237; --accent-700: 109 40 217; }
+:root[data-accent='coral'] { --accent-400: 251 146 128; --accent-500: 249 115 96; --accent-600: 234 88 76; --accent-700: 211 63 54; }
+:root[data-density='compacta'] .app-card { padding: .75rem; border-radius: .875rem; }
+
+@layer base {
+  button { min-height: 44px; }
+  button[aria-label], a[aria-label] { min-width: 44px; }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  background: radial-gradient(circle at 20% -10%, rgb(var(--accent-500) / .09), transparent 34%), #f4f8f7;
+}
+.dark body { background: radial-gradient(circle at 20% -10%, rgb(var(--accent-600) / .12), transparent 32%), #0a0f0f; }
+
+* {
+  scrollbar-width: thin;
+}
+
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-in-from-bottom { from { transform: translateY(16px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+@keyframes zoom-in-95 { from { transform: scale(0.97); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+
+.animate-in { animation-duration: 180ms; animation-timing-function: ease-out; animation-fill-mode: both; }
+.fade-in { animation-name: fade-in; }
+.slide-in-from-bottom, .slide-in-from-bottom-2 { animation-name: slide-in-from-bottom; }
+.zoom-in-95 { animation-name: zoom-in-95; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in { animation: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
